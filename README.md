@@ -72,6 +72,19 @@
 ### 配置说明
 *   **Nacos**: 需要在 Nacos 中导入相关服务的配置文件（具体配置需参考各模块 `bootstrap.yml` 中的 `namespace` 和 `group`）。
 *   **数据库**: 初始化 SQL 脚本通常位于各模块的 `sql` 目录下（如有）。
+*   **阿里云密钥**: 认证服务和对象存储服务都改为从环境变量读取，不要再把密钥写进 `application-dev.yml`。
+
+### 本地环境变量
+在 Windows PowerShell 中可以先临时设置当前会话变量：
+
+```powershell
+$env:ALIYUN_ACCESS_KEY_ID="your-access-key-id"
+$env:ALIYUN_ACCESS_KEY_SECRET="your-access-key-secret"
+$env:ALIYUN_OSS_ACCESS_KEY_ID="your-oss-access-key-id"
+$env:ALIYUN_OSS_ACCESS_KEY_SECRET="your-oss-access-key-secret"
+```
+
+如果你只跑短信或只跑 OSS，可以只设置对应模块需要的变量。
 
 ### 启动顺序
 1.  **基础设施**: 启动 Nacos, Redis, MySQL。
